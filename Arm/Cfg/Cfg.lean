@@ -300,8 +300,13 @@ private theorem termination_lemma (i j max : Fin n) (h : n > 0)
   done
 
 /--
-Create a `Cfg` structure for `program`, beginning at `start_address` until
-`end_address`.
+Scan `program` in four-byte address order from `start_address` through
+`end_address`, stopping at the first halting instruction (currently RET).
+
+This is a linear prefix scan, not a traversal of reachable branch targets.
+A destination may be referenced without having a row in the resulting graph,
+even when that destination lies inside the requested range. In that case,
+`maybe_modified_regs` summarizes only the scanned rows, not all reachable code.
 -/
 protected def create' (start_address end_address : BitVec 64)
                       (program : Program) : Except Format Cfg :=
@@ -339,7 +344,10 @@ protected def create' (start_address end_address : BitVec 64)
   termination_by (max_address - address).toNat
 
 /--
-Create a `Cfg` structure for the program `program`.
+Create a `Cfg` by scanning from the minimum through the maximum address in
+`program`, with the same early-stop and target-coverage limitations as
+`Cfg.create'`. In particular, a successful result need not contain a row for
+every reachable instruction.
 -/
 protected def create (program : Program) : Except Format Cfg :=
   let maybe_start_address := program.min?
