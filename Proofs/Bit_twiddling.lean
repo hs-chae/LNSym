@@ -138,7 +138,6 @@ f = v && !(v & (v - 1));
 -/
 
 theorem power_of_two (x : BitVec 32) (i : BitVec 5)
-  (hi : (0#5 ≤ i) ∧ (i < 32#5))
   (hx : x = BitVec.twoPow 32 i.toNat) :
   ((x ≠ 0#32) ∧ ((x &&& (x - 1)) = 0#32)) := by
   unfold BitVec.twoPow at hx
