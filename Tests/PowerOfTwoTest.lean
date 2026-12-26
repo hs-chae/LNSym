@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 /- Concrete calls cover every five-bit index; no range proof is supplied. -/
 import Proofs.Bit_twiddling
 open BitTwiddlingTests
